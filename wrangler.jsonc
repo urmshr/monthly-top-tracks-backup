@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "monthly-top-tracks-backup",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-24",
+  // Runs on a schedule only: no public URL.
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": {
+    // Always UTC. In Asia/Tokyo these are:
+    // - 00:17 on the 1st
+    // - 12:17 on the 1st, 2nd and 3rd, to retry if needed
+    "crons": ["17 15 L * *", "17 3 1-3 * *"]
+  },
+  "vars": {
+    // Decides which month is "the previous month". If you change it, change the crons too:
+    // the first run must fall on the 1st in this timezone.
+    "TIMEZONE": "Asia/Tokyo"
+  },
+  // Optional: used only when NOTIFY_FROM and NOTIFY_TO are set.
+  "send_email": [{ "name": "EMAIL" }],
+  "observability": { "enabled": true }
+}
